@@ -1,10 +1,10 @@
 # Compensation Filter Spatial Reconstruction
 
-This repository documents an experimental live sound system that uses measured impulse responses to bring the early response and reverberant impression of a target hall into a different performance venue.
+I wanted to know whether a small live venue could be made to sound like a concert hall during a real show. This repository holds the system I built for that: it uses measured impulse responses to bring the early sound and the reverb of a target hall into a different venue. The paper on it received the Outstanding Paper Presentation Award at the 5th Electroacoustics & Stage Sound Conference of the Acoustical Society of Korea (2026).
 
 The system was developed for DIMA's Jiseong Hall, a roughly 200-seat live-band venue with a measured 500 Hz T30 of 0.39 s. The target was the University of York's Sir Jack Lyons Concert Hall, a roughly 350-seat classical concert hall with a published 500 Hz T30 of 1.89 s.
 
-This project does **not** claim to reproduce the target hall's complete physical sound field. It combines per-channel correction of the initial response with a separately applied target-hall reverberation tail to reinforce selected acoustic characteristics in a live performance system.
+It does not recreate the whole sound field of the target hall. It corrects the first part of the response on each surround channel, then adds the target hall's reverb tail separately.
 
 ## System overview
 
@@ -37,7 +37,7 @@ The live implementation used a hybrid structure:
 
 - The FIR compensation filter focused on the initial response, approximately the first 40 ms.
 - The target-hall IR from approximately 200 ms onward was applied separately as a reverberation tail through Convology XT.
-- The 40-200 ms region functioned as a transition rather than a separately validated inverse-correction region.
+- Between about 40 and 200 ms, the two parts overlap as a transition. This region was not corrected or validated on its own.
 
 ## Evaluation
 
