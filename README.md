@@ -41,9 +41,11 @@ The live implementation used a hybrid structure:
 
 ## Evaluation
 
-Evaluation compared the target IR with the result of convolving each measured current-system path with its FIR compensation filter. Within the initial 0-40 ms window and the 125 Hz-4 kHz correction band, the mean spectral error across the six surround channels decreased from **2.69 dB to 2.24 dB**. All six channels showed a reduction; the largest changes were measured on SRC (3.17 to 2.17 dB) and SLF (2.27 to 1.47 dB).
+The six system paths were measured with the AB microphone pair rigged above the stage. The same pair fed the live system during the show, so the audience heard sound picked up by those microphones, filtered, and played through the surround loudspeakers. The center seat of the fourth row was the reference position for system alignment, not the position where the paths were measured.
 
-These results are a first-stage numerical validation at a defined measurement position, centered on the fourth audience row, using the same measurements involved in filter generation. They do not demonstrate equivalent responses throughout the audience area or a perceptual match to the target hall. No controlled listening test was conducted in this study.
+For an offline check, I convolved each measured path with its own compensation filter. Early decay time at 500 Hz got longer on five of the six paths and shorter on the right rear path.
+
+This check used the same recordings the filters were made from. It does not show how the system measured at the audience seats, or that it sounded the same as the target hall. No controlled listening test was conducted in this study.
 
 Future evaluation should compare no correction, direct target-IR convolution, and the proposed method under matched conditions, then assess RT, EDT, C80, D50, energy-decay behavior, and listener responses.
 
